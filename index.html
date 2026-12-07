@@ -7,14 +7,18 @@
 <title>映画版VIVANT ネタバレまとめ</title>
 <style>
   :root {
-    --bg: #14110d;
-    --panel: #1e1913;
-    --sand: #d9b47a;
-    --sand-dim: #a88a5c;
-    --text: #ece4d6;
-    --muted: #a99e8c;
-    --red: #b8322a;
-    --line: #3a3127;
+    --bg: #0e0c09;
+    --paper: #1b1712;
+    --paper-2: #231d16;
+    --sand: #cfa96c;
+    --sand-dim: #8f7550;
+    --text: #ebe3d4;
+    --muted: #a3988a;
+    --red: #b02a22;
+    --line: #362d22;
+    --a: #d9a35f;   /* 薫A */
+    --b: #7fa3b8;   /* 薫B */
+    --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -22,10 +26,21 @@
     background: var(--bg);
     color: var(--text);
     font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
-    line-height: 1.85;
+    line-height: 1.9;
   }
+  /* 砂のざらつき */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .mono { font-family: var(--mono); letter-spacing: .08em; }
 
-  /* ---------- 警告画面 ---------- */
+  /* ================= 警告画面（極秘ファイル） ================= */
   #warning {
     position: fixed;
     inset: 0;
@@ -33,38 +48,72 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 20px;
     background:
-      radial-gradient(ellipse at 50% 120%, rgba(217,180,122,.18), transparent 60%),
+      radial-gradient(ellipse at 50% 115%, rgba(207,169,108,.22), transparent 60%),
       var(--bg);
+    transition: opacity .6s ease;
   }
-  .warning-box {
-    max-width: 520px;
+  #warning.leaving { opacity: 0; }
+  .dossier {
+    position: relative;
+    max-width: 540px;
     width: 100%;
-    text-align: center;
-    padding: 48px 32px 40px;
+    background: var(--paper);
     border: 1px solid var(--line);
-    border-top: 4px solid var(--red);
-    background: var(--panel);
-    border-radius: 6px;
+    border-radius: 4px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    overflow: hidden;
   }
-  .warning-icon {
-    font-size: 44px;
-    line-height: 1;
+  .dossier-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    font-size: 11px;
+    color: var(--muted);
+    border-bottom: 1px dashed var(--line);
+    background: var(--paper-2);
+  }
+  .dossier-body {
+    text-align: center;
+    padding: 44px 28px 36px;
+  }
+  .stamp {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 4px 18px;
+    border: 3px solid var(--red);
+    border-radius: 4px;
     color: var(--red);
-    margin-bottom: 16px;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: .3em;
+    padding-left: calc(18px + .3em);
+    transform: rotate(-6deg);
+    opacity: .9;
   }
-  .warning-box h1 {
-    margin: 0 0 12px;
-    font-size: 22px;
+  .stamp.declassified {
+    color: var(--sand);
+    border-color: var(--sand);
+    animation: stamp .45s cubic-bezier(.2,1.6,.4,1) both;
+  }
+  @keyframes stamp {
+    from { transform: rotate(-6deg) scale(2.2); opacity: 0; }
+    to   { transform: rotate(-6deg) scale(1);   opacity: .95; }
+  }
+  .dossier h1 {
+    margin: 0 0 14px;
+    font-size: 21px;
+    line-height: 1.7;
     letter-spacing: .04em;
   }
-  .warning-box h1 strong { color: var(--sand); }
+  .dossier h1 strong { color: var(--sand); }
   .nw { display: inline-block; }
-  .warning-box p {
-    margin: 0 0 32px;
+  .dossier p {
+    margin: 0 0 30px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
   }
   .btn-row {
     display: flex;
@@ -76,16 +125,17 @@
     appearance: none;
     border: 1px solid var(--sand);
     background: var(--sand);
-    color: #1a140c;
+    color: #17110a;
     font: inherit;
     font-weight: 700;
     font-size: 16px;
-    padding: 12px 36px;
-    border-radius: 4px;
+    letter-spacing: .1em;
+    padding: 11px 38px;
+    border-radius: 3px;
     cursor: pointer;
-    transition: transform .1s, background .2s;
+    transition: background .2s, transform .1s;
   }
-  .btn:hover { background: #e8c68f; }
+  .btn:hover { background: #e2bf86; }
   .btn:active { transform: translateY(1px); }
   .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   .btn.secondary {
@@ -96,108 +146,195 @@
   }
   .btn.secondary:hover { color: var(--text); border-color: var(--muted); }
 
-  /* ---------- ネタバレ本文 ---------- */
+  /* ================= 本文 ================= */
   #spoiler[hidden] { display: none; }
-  #spoiler { animation: fade .6s ease; }
+  #spoiler { animation: fade .8s ease; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
   header.hero {
+    position: relative;
     text-align: center;
-    padding: 72px 24px 48px;
-    border-bottom: 1px solid var(--line);
-    background:
-      linear-gradient(180deg, rgba(217,180,122,.10), transparent 70%);
+    padding: 84px 20px 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #2a2016 0%, #17120d 55%, var(--bg) 100%);
+  }
+  .hero .coords {
+    margin: 0 0 18px;
+    font-size: 11px;
+    color: var(--sand-dim);
   }
   .hero .title {
     margin: 0;
-    font-size: clamp(40px, 9vw, 72px);
-    letter-spacing: .25em;
-    font-weight: 800;
-    color: var(--sand);
-    padding-left: .25em;
+    font-size: clamp(42px, 11vw, 88px);
+    font-weight: 300;
+    letter-spacing: .42em;
+    padding-left: .42em;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .hero .rule {
+    width: min(360px, 70%);
+    height: 1px;
+    margin: 22px auto 14px;
+    background: linear-gradient(90deg, transparent, var(--sand), transparent);
   }
   .hero .sub {
-    margin: 8px 0 0;
-    color: var(--muted);
+    margin: 0;
     font-size: 14px;
+    letter-spacing: .35em;
+    padding-left: .35em;
+    color: var(--sand);
   }
+  .dunes {
+    display: block;
+    width: calc(100% + 40px);
+    height: clamp(90px, 15vw, 220px);
+    margin: 48px -20px 0;
+  }
+
   main {
     max-width: 760px;
     margin: 0 auto;
-    padding: 24px 24px 80px;
+    padding: 8px 22px 80px;
   }
-  section { margin-top: 48px; }
-  h2 {
+  section { margin-top: 64px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head .no {
+    font-size: 12px;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .sec-head h2 {
+    margin: 0;
     font-size: 20px;
-    margin: 0 0 16px;
-    padding-left: 12px;
-    border-left: 4px solid var(--sand);
-  }
-  h3 {
-    font-size: 16px;
-    margin: 24px 0 8px;
-    color: var(--sand);
+    letter-spacing: .06em;
   }
   p { margin: 0 0 12px; }
-  .reveal {
-    background: var(--panel);
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--sand); }
+
+  .card {
+    position: relative;
+    background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 20px 22px;
-    margin: 16px 0;
-  }
-  .reveal .label {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: #1a140c;
-    background: var(--sand);
-    padding: 1px 10px;
+    border-left: 3px solid var(--sand-dim);
     border-radius: 3px;
-    margin-bottom: 8px;
+    padding: 20px 22px;
+    margin: 14px 0;
   }
-  .reveal strong, ol.timeline strong { color: var(--sand); }
+  .card .label {
+    display: block;
+    font-size: 11px;
+    color: var(--sand-dim);
+    margin-bottom: 6px;
+  }
+  .card .label b {
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    color: var(--text);
+    font-size: 15px;
+    letter-spacing: .04em;
+    margin-left: 8px;
+  }
+  .card.alert { border-left-color: var(--red); }
+
+  /* 薫A / 薫B */
+  .persona {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .persona div {
+    padding: 12px 14px;
+    border-radius: 3px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .persona .pa { background: rgba(217,163,95,.10); border: 1px solid rgba(217,163,95,.4); }
+  .persona .pb { background: rgba(127,163,184,.10); border: 1px solid rgba(127,163,184,.4); }
+  .persona .tag { display: block; font-weight: 800; font-size: 16px; }
+  .persona .pa .tag { color: var(--a); }
+  .persona .pb .tag { color: var(--b); }
+  @media (max-width: 480px) { .persona { grid-template-columns: 1fr; } }
+
+  /* 作戦ログ */
+  ol.log {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: log;
+  }
+  ol.log li {
+    counter-increment: log;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  ol.log li::before {
+    content: counter(log, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 22px;
+    color: var(--sand-dim);
+    line-height: 1.4;
+  }
+  ol.log .ep {
+    display: block;
+    font-weight: 700;
+    color: var(--sand);
+    margin-bottom: 2px;
+  }
+
+  /* 人物ファイル */
   ul.chars {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 12px;
   }
   ul.chars li {
-    background: var(--panel);
+    background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 14px 18px;
+    border-radius: 3px;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.75;
   }
-  ul.chars .name { font-weight: 700; }
-  ul.chars .cast { color: var(--muted); font-size: 13px; margin-left: 6px; }
-  ul.chars .truth { display: block; margin-top: 4px; font-size: 14px; }
-  ul.chars .truth::before { content: "正体："; color: var(--red); font-weight: 700; }
-  ol.timeline {
-    margin: 0;
-    padding-left: 0;
-    list-style: none;
-    border-left: 2px solid var(--line);
-  }
-  ol.timeline li {
-    position: relative;
-    padding: 0 0 20px 22px;
-  }
-  ol.timeline li::before {
-    content: "";
-    position: absolute;
-    left: -7px;
-    top: 9px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--sand-dim);
-  }
-  ol.timeline .ep {
+  ul.chars .name {
+    display: block;
+    font-size: 16px;
     font-weight: 700;
-    color: var(--sand);
+    margin-bottom: 4px;
+  }
+  ul.chars .truth::before {
+    content: "正体";
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 2px;
+    padding: 0 5px;
     margin-right: 6px;
+    line-height: 1.6;
+    vertical-align: 1px;
+  }
+
+  .end-mark {
+    text-align: center;
+    margin-top: 72px;
+    color: var(--sand-dim);
+    font-size: 12px;
   }
   footer {
     text-align: center;
@@ -206,19 +343,29 @@
     padding: 24px;
     border-top: 1px solid var(--line);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
 
 <!-- 警告画面 -->
 <div id="warning" role="dialog" aria-modal="true" aria-labelledby="warning-title">
-  <div class="warning-box">
-    <div class="warning-icon" aria-hidden="true">⚠</div>
-    <h1 id="warning-title"><span class="nw">このページは</span><span class="nw"><strong>映画版VIVANT</strong>の</span><span class="nw">ネタバレを含みます</span></h1>
-    <p>映画版『VIVANT』の結末や登場人物の正体に触れています。<br>未視聴の方はご注意ください。</p>
-    <div class="btn-row">
-      <button type="button" class="btn secondary" id="back-btn">戻る</button>
-      <button type="button" class="btn" id="continue-btn">続ける</button>
+  <div class="dossier">
+    <div class="dossier-bar mono">
+      <span>FILE No. VVT-M</span>
+      <span>閲覧注意</span>
+    </div>
+    <div class="dossier-body">
+      <div class="stamp" id="stamp">極秘</div>
+      <h1 id="warning-title"><span class="nw">このページは</span><span class="nw"><strong>映画版VIVANT</strong>の</span><span class="nw">ネタバレを含みます</span></h1>
+      <p>映画版『VIVANT』の結末や登場人物の正体に触れています。<br>未視聴の方はご注意ください。</p>
+      <div class="btn-row">
+        <button type="button" class="btn secondary" id="back-btn">戻る</button>
+        <button type="button" class="btn" id="continue-btn">続ける</button>
+      </div>
     </div>
   </div>
 </div>
@@ -226,196 +373,160 @@
 <!-- ネタバレ本文 -->
 <div id="spoiler" hidden>
   <header class="hero">
+    <p class="coords mono">FILE No. VVT-M ／ 機密解除済</p>
     <h1 class="title">VIVANT</h1>
-    <p class="sub">映画版 ネタバレまとめ</p>
+    <div class="rule"></div>
+    <p class="sub">映画版 ネタバレ調書</p>
+    <svg class="dunes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5a4429"/><stop offset="1" stop-color="#2a2017"/>
+        </linearGradient>
+        <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a2c1d"/><stop offset="1" stop-color="#1a150f"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#d1)" d="M0,120 C180,60 320,70 480,110 C640,150 760,40 940,60 C1110,80 1240,140 1440,90 L1440,220 L0,220 Z"/>
+      <path fill="url(#d2)" d="M0,170 C200,130 380,150 560,175 C760,200 900,120 1100,135 C1260,148 1360,180 1440,165 L1440,220 L0,220 Z"/>
+      <path fill="#0e0c09" d="M0,205 C300,190 600,215 900,200 C1150,188 1300,210 1440,200 L1440,220 L0,220 Z"/>
+    </svg>
   </header>
 
   <main>
     <section>
-      <h2>最大のネタバレ</h2>
+      <div class="sec-head"><span class="no mono">FILE 01</span><h2>最大のネタバレ</h2></div>
 
-      <div class="reveal">
-        <span class="label">柚木薫の正体</span>
-        <p>
-          柚木薫は<strong>ロシアの諜報員</strong>。
-          さらに<strong>多重人格</strong>で、いつもの薫である<strong>「薫A」</strong>と、
-          もう一つの人格<strong>「薫B」（通称カルビー／カリーナ）</strong>が存在する。
-        </p>
+      <div class="card alert">
+        <span class="label mono">SUBJECT<b>柚木薫の正体</b></span>
+        <p>柚木薫は<strong>ロシアの諜報員</strong>。さらに<strong>多重人格</strong>で、二つの人格を持つ。</p>
+        <div class="persona">
+          <div class="pa"><span class="tag">薫A</span>いつもの薫。</div>
+          <div class="pb"><span class="tag">薫B</span>通称カルビー／カリーナ。</div>
+        </div>
       </div>
 
-      <div class="reveal">
-        <span class="label">柚木薫の最期</span>
-        <p>
-          最後は乃木を守ろうとして母親に至近距離から撃たれ、<strong>柚木薫は死亡する</strong>。
-        </p>
+      <div class="card alert">
+        <span class="label mono">STATUS<b>柚木薫の最期</b></span>
+        <p>最後は乃木を守ろうとして母親に至近距離から撃たれ、<strong>柚木薫は死亡する</strong>。</p>
       </div>
 
-      <div class="reveal">
-        <span class="label">核融合データの行方</span>
-        <p>
-          核融合データは<strong>乃木によって消去される</strong>。
-          しかしそのデータは、<strong>この世で唯一、乃木の脳内にだけ残っている</strong>。
-        </p>
+      <div class="card alert">
+        <span class="label mono">DATA<b>核融合データの行方</b></span>
+        <p>核融合データは<strong>乃木によって消去される</strong>。しかしそのデータは、<strong>この世で唯一、乃木の脳内にだけ残っている</strong>。</p>
       </div>
     </section>
 
     <section>
-      <h2>物語の始まり</h2>
-      <ol class="timeline">
-        <li>
-          <span class="ep">発端</span>
-          柚木薫が<strong>核融合のデータ</strong>と、「最後の鍵」である<strong>ジャミーン（本当の名はプリシャ）</strong>を連れ去り、<strong>ロシア大使館</strong>へ逃げ込む。
-        </li>
-        <li>
-          <span class="ep">眠らされた乃木</span>
-          その間、乃木は眠っていた。飲まされたジュースには、<strong>シンシーが作った無味無臭の睡眠薬</strong>が入っていたのだ。乃木は夢の中で結婚式の夢を見ていた。
-        </li>
-        <li>
-          <span class="ep">別班まんじゅう</span>
-          遅刻した乃木は<strong>神田明神で別班まんじゅう</strong>を発見。薫が自分を騙していたこと、そしてジャミーン（プリシャ）を連れてロシア大使館へ逃げ込んだことを知る。
-        </li>
-        <li>
-          <span class="ep">崩れ落ちる乃木</span>
+      <div class="sec-head"><span class="no mono">FILE 02</span><h2>物語の始まり</h2></div>
+      <ol class="log">
+        <li><div><span class="ep">発端</span>
+          柚木薫が<strong>核融合のデータ</strong>と、「最後の鍵」である<strong>ジャミーン（本当の名はプリシャ）</strong>を連れ去り、<strong>ロシア大使館</strong>へ逃げ込む。</div></li>
+        <li><div><span class="ep">眠らされた乃木</span>
+          その間、乃木は眠っていた。飲まされたジュースには、<strong>シンシーが作った無味無臭の睡眠薬</strong>が入っていたのだ。乃木は夢の中で結婚式の夢を見ていた。</div></li>
+        <li><div><span class="ep">別班まんじゅう</span>
+          遅刻した乃木は<strong>神田明神で別班まんじゅう</strong>を発見。薫が自分を騙していたこと、そしてジャミーン（プリシャ）を連れてロシア大使館へ逃げ込んだことを知る。</div></li>
+        <li><div><span class="ep">崩れ落ちる乃木</span>
           乃木ははやとの部屋で崩れ落ちる。代わりに<strong>F</strong>が表に出て、家で核融合データのディスクの無事を確かめていたところへ<strong>野崎</strong>がやってくる。
-          野崎は「諜報員特有の匂いがプンプンする」と言い、乃木の<strong>二重人格に気づく</strong>。
-        </li>
-        <li>
-          <span class="ep">大使館前</span>
-          乃木は野崎や警察とともに大使館前で薫を待ち伏せるが、薫は<strong>外交官</strong>となっており、<strong>治外法権</strong>で逃げられてしまう。
-        </li>
-        <li>
-          <span class="ep">アゼルバイジャン</span>
+          野崎は「諜報員特有の匂いがプンプンする」と言い、乃木の<strong>二重人格に気づく</strong>。</div></li>
+        <li><div><span class="ep">大使館前</span>
+          乃木は野崎や警察とともに大使館前で薫を待ち伏せるが、薫は<strong>外交官</strong>となっており、<strong>治外法権</strong>で逃げられてしまう。</div></li>
+        <li><div><span class="ep">アゼルバイジャン</span>
           数日後、薫は乃木を一人で<strong>アゼルバイジャンのカフェ</strong>に呼び出す。だがそこには実は野崎も来ていた。
-          話し合いの末、以前の奪還作戦の協力者数人と<strong>ドラム</strong>が薫を連れ去る。
-        </li>
-        <li>
-          <span class="ep">旅立ち</span>
-          乃木たちは薫を説得し、<strong>ともに核融合データを探す旅</strong>に出る。
-        </li>
+          話し合いの末、以前の奪還作戦の協力者数人と<strong>ドラム</strong>が薫を連れ去る。</div></li>
+        <li><div><span class="ep">旅立ち</span>
+          乃木たちは薫を説得し、<strong>ともに核融合データを探す旅</strong>に出る。</div></li>
       </ol>
     </section>
 
     <section>
-      <h2>柚木薫の過去と真実</h2>
+      <div class="sec-head"><span class="no mono">FILE 03</span><h2>柚木薫の過去と真実</h2></div>
 
-      <div class="reveal">
-        <span class="label">生い立ち</span>
-        <p>
-          薫は幼い頃に実の両親を亡くし、養子として新しい両親のもとで暮らしていた。
+      <div class="card">
+        <span class="label mono">ORIGIN<b>生い立ち</b></span>
+        <p>薫は幼い頃に実の両親を亡くし、養子として新しい両親のもとで暮らしていた。
           しかし幼い頃から<strong>ロシアのスパイ訓練</strong>を受けており、そのことに違和感を覚えて両親に尋ねると、
-          <strong>両親はロシアに脅されていた</strong>ことを知る。
-        </p>
+          <strong>両親はロシアに脅されていた</strong>ことを知る。</p>
       </div>
 
-      <div class="reveal">
-        <span class="label">核融合のミッション</span>
-        <p>
-          それから十数年後、薫は<strong>両親を人質に</strong>取られ、核融合のミッションを与えられる。
-          両親を救うため、<strong>WHIの医師</strong>としてバルカに赴任。そこで<strong>ジャミーンがプリシャである</strong>ことを知った。
-        </p>
+      <div class="card">
+        <span class="label mono">MISSION<b>核融合のミッション</b></span>
+        <p>それから十数年後、薫は<strong>両親を人質に</strong>取られ、核融合のミッションを与えられる。
+          両親を救うため、<strong>WHIの医師</strong>としてバルカに赴任。そこで<strong>ジャミーンがプリシャである</strong>ことを知った。</p>
       </div>
 
-      <div class="reveal">
-        <span class="label">アディエルの死</span>
-        <p>
-          薫は<strong>アディエル</strong>に自白剤を打ち、ディスクの在り処を聞き出す計画だった。
-          しかし乃木が現れ、<strong>ザイールの自爆によってアディエルは死亡</strong>してしまう。
-        </p>
+      <div class="card">
+        <span class="label mono">INCIDENT<b>アディエルの死</b></span>
+        <p>薫は<strong>アディエル</strong>に自白剤を打ち、ディスクの在り処を聞き出す計画だった。
+          しかし乃木が現れ、<strong>ザイールの自爆によってアディエルは死亡</strong>してしまう。</p>
       </div>
 
-      <div class="reveal">
-        <span class="label">乃木と野崎への接近</span>
-        <p>
-          野崎に会った瞬間、薫は<strong>彼が公安だと即座に見抜いていた</strong>。
+      <div class="card">
+        <span class="label mono">CONTACT<b>乃木と野崎への接近</b></span>
+        <p>野崎に会った瞬間、薫は<strong>彼が公安だと即座に見抜いていた</strong>。
           一緒に行動していたのは公安の情報を手に入れるため。
-          <strong>ラクダから転落した</strong>のも、野崎が助けに来ると踏んでのことだった。
-        </p>
-        <p>
-          ところが助けに来たのは乃木だった。乃木と一緒にいても公安の情報は得られると考え、薫は乃木と親しくなる。
-          ただし実際には、<strong>薫Aは本当に乃木を愛していた</strong>。
-        </p>
+          <strong>ラクダから転落した</strong>のも、野崎が助けに来ると踏んでのことだった。</p>
+        <p>ところが助けに来たのは乃木だった。乃木と一緒にいても公安の情報は得られると考え、薫は乃木と親しくなる。
+          ただし実際には、<strong>薫Aは本当に乃木を愛していた</strong>。</p>
       </div>
 
-      <div class="reveal">
-        <span class="label">小ネタ</span>
+      <div class="card">
+        <span class="label mono">NOTE<b>小ネタ</b></span>
         <p>今作のFは、薫のことを<strong>「クソ女」</strong>と呼ぶ。</p>
       </div>
     </section>
 
     <section>
-      <h2>結末</h2>
+      <div class="sec-head"><span class="no mono">FILE 04</span><h2>結末</h2></div>
 
-      <div class="reveal">
-        <span class="label">ロシアとの取引</span>
-        <p>
-          いろいろあって最後のデータを手にした薫は、ロシアと交渉する。
+      <div class="card">
+        <span class="label mono">DEAL<b>ロシアとの取引</b></span>
+        <p>いろいろあって最後のデータを手にした薫は、ロシアと交渉する。
           計画は、ロシアにデータを渡して両親を解放させ、両親を乃木の後ろへ下がらせたうえで、
-          <strong>最後に乃木がロシアの工作員たちを撃ち倒して終わらせる</strong>というものだった。
-        </p>
+          <strong>最後に乃木がロシアの工作員たちを撃ち倒して終わらせる</strong>というものだった。</p>
       </div>
 
-      <div class="reveal">
-        <span class="label">両親の裏切り</span>
-        <p>
-          しかし両親は、<strong>乃木が銃を隠し持っていること</strong>にも、薫がその計画に同意していることにも気づいていた。
-          そして両親は<strong>乃木を撃つ</strong>。
-        </p>
+      <div class="card">
+        <span class="label mono">BETRAYAL<b>両親の裏切り</b></span>
+        <p>しかし両親は、<strong>乃木が銃を隠し持っていること</strong>にも、薫がその計画に同意していることにも気づいていた。
+          そして両親は<strong>乃木を撃つ</strong>。</p>
       </div>
 
-      <div class="reveal">
-        <span class="label">薫の死</span>
-        <p>
-          そのとき<strong>薫A</strong>が表に出て、カリーナの体を動かし、乃木を守るために彼の前に立つ。
-          だが薫は、<strong>母親に至近距離から容赦なく10発も撃たれる</strong>。
-        </p>
-        <p>
-          乃木は生き延び、<strong>両親とロシアの工作員たちを撃ち殺す</strong>。
-          乃木も薫も<strong>別班の防弾シート</strong>を身につけていたが、<strong>薫は死亡してしまう</strong>。
-        </p>
+      <div class="card alert">
+        <span class="label mono">KIA<b>薫の死</b></span>
+        <p>そのとき<strong>薫A</strong>が表に出て、カリーナの体を動かし、乃木を守るために彼の前に立つ。
+          だが薫は、<strong>母親に至近距離から容赦なく10発も撃たれる</strong>。</p>
+        <p>乃木は生き延び、<strong>両親とロシアの工作員たちを撃ち殺す</strong>。
+          乃木も薫も<strong>別班の防弾シート</strong>を身につけていたが、<strong>薫は死亡してしまう</strong>。</p>
       </div>
 
-      <div class="reveal">
-        <span class="label">データの行方</span>
-        <p>
-          核融合データは乃木の手によって消去される。
-          そのデータが残っているのは、<strong>この世でただ一つ、乃木の脳内だけ</strong>となった。
-        </p>
+      <div class="card">
+        <span class="label mono">ERASED<b>データの行方</b></span>
+        <p>核融合データは乃木の手によって消去される。
+          そのデータが残っているのは、<strong>この世でただ一つ、乃木の脳内だけ</strong>となった。</p>
       </div>
     </section>
 
     <section>
-      <h2>主な登場人物と正体</h2>
+      <div class="sec-head"><span class="no mono">FILE 05</span><h2>人物ファイル</h2></div>
       <ul class="chars">
-        <li>
-          <span class="name">柚木薫</span>
-          <span class="truth">ロシアの諜報員。多重人格で、いつもの「薫A」ともう一つの人格「薫B」（カルビー／カリーナ）を持つ。最後に乃木をかばって死亡。</span>
-        </li>
-        <li>
-          <span class="name">乃木憂助</span>
-          <span class="truth">別班。核融合データを消去し、それを記憶する唯一の存在となる。</span>
-        </li>
-        <li>
-          <span class="name">F</span>
-          <span class="truth">乃木のもう一つの人格。今作では薫を「クソ女」と呼ぶ。</span>
-        </li>
-        <li>
-          <span class="name">野崎守</span>
-          <span class="truth">公安。Fと対面し、乃木の二重人格に気づく。</span>
-        </li>
-        <li>
-          <span class="name">ジャミーン</span>
-          <span class="truth">本当の名はプリシャ。核融合データの「最後の鍵」。</span>
-        </li>
-        <li>
-          <span class="name">シンシー</span>
-          <span class="truth">乃木が飲まされたジュースに入っていた、無味無臭の睡眠薬を作った人物。</span>
-        </li>
-        <li>
-          <span class="name">薫の両親</span>
-          <span class="truth">薫の養父母。ロシアに脅されていた。最後は乃木を撃ち、母親が薫を射殺する。</span>
-        </li>
+        <li><span class="name">柚木薫</span>
+          <span class="truth"></span>ロシアの諜報員。多重人格で、いつもの「薫A」ともう一つの人格「薫B」（カルビー／カリーナ）を持つ。最後に乃木をかばって死亡。</li>
+        <li><span class="name">乃木憂助</span>
+          <span class="truth"></span>別班。核融合データを消去し、それを記憶する唯一の存在となる。</li>
+        <li><span class="name">F</span>
+          <span class="truth"></span>乃木のもう一つの人格。今作では薫を「クソ女」と呼ぶ。</li>
+        <li><span class="name">野崎守</span>
+          <span class="truth"></span>公安。Fと対面し、乃木の二重人格に気づく。</li>
+        <li><span class="name">ジャミーン</span>
+          <span class="truth"></span>本当の名はプリシャ。核融合データの「最後の鍵」。</li>
+        <li><span class="name">シンシー</span>
+          <span class="truth"></span>乃木が飲まされたジュースに入っていた、無味無臭の睡眠薬を作った人物。</li>
+        <li><span class="name">薫の両親</span>
+          <span class="truth"></span>薫の養父母。ロシアに脅されていた。最後は乃木を撃ち、母親が薫を射殺する。</li>
       </ul>
     </section>
+
+    <p class="end-mark mono">── END OF FILE ──</p>
   </main>
 
   <footer>
@@ -427,11 +538,25 @@
   (function () {
     var warning = document.getElementById('warning');
     var spoiler = document.getElementById('spoiler');
+    var stamp = document.getElementById('stamp');
+    var continueBtn = document.getElementById('continue-btn');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    document.getElementById('continue-btn').addEventListener('click', function () {
+    function reveal() {
       warning.remove();
       spoiler.hidden = false;
       window.scrollTo(0, 0);
+    }
+
+    continueBtn.addEventListener('click', function () {
+      continueBtn.disabled = true;
+      stamp.textContent = '機密解除';
+      stamp.classList.add('declassified');
+      if (reduce) { reveal(); return; }
+      setTimeout(function () {
+        warning.classList.add('leaving');
+        setTimeout(reveal, 600);
+      }, 700);
     });
 
     document.getElementById('back-btn').addEventListener('click', function () {
@@ -442,7 +567,7 @@
       }
     });
 
-    document.getElementById('continue-btn').focus();
+    continueBtn.focus();
   })();
 </script>
 </body>
