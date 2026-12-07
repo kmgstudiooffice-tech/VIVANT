@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>VIVANT ネタバレまとめ</title>
+<style>
+  :root {
+    --bg: #14110d;
+    --panel: #1e1913;
+    --sand: #d9b47a;
+    --sand-dim: #a88a5c;
+    --text: #ece4d6;
+    --muted: #a99e8c;
+    --red: #b8322a;
+    --line: #3a3127;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.85;
+  }
+
+  /* ---------- 警告画面 ---------- */
+  #warning {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(217,180,122,.18), transparent 60%),
+      var(--bg);
+  }
+  .warning-box {
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    padding: 48px 32px 40px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--red);
+    background: var(--panel);
+    border-radius: 6px;
+  }
+  .warning-icon {
+    font-size: 44px;
+    line-height: 1;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .warning-box h1 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    letter-spacing: .04em;
+  }
+  .warning-box h1 strong { color: var(--sand); }
+  .nw { display: inline-block; }
+  .warning-box p {
+    margin: 0 0 32px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--sand);
+    background: var(--sand);
+    color: #1a140c;
+    font: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 12px 36px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform .1s, background .2s;
+  }
+  .btn:hover { background: #e8c68f; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .btn.secondary {
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--line);
+    font-weight: 400;
+  }
+  .btn.secondary:hover { color: var(--text); border-color: var(--muted); }
+
+  /* ---------- ネタバレ本文 ---------- */
+  #spoiler[hidden] { display: none; }
+  #spoiler { animation: fade .6s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  header.hero {
+    text-align: center;
+    padding: 72px 24px 48px;
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(217,180,122,.10), transparent 70%);
+  }
+  .hero .title {
+    margin: 0;
+    font-size: clamp(40px, 9vw, 72px);
+    letter-spacing: .25em;
+    font-weight: 800;
+    color: var(--sand);
+    padding-left: .25em;
+  }
+  .hero .sub {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 24px 80px;
+  }
+  section { margin-top: 48px; }
+  h2 {
+    font-size: 20px;
+    margin: 0 0 16px;
+    padding-left: 12px;
+    border-left: 4px solid var(--sand);
+  }
+  h3 {
+    font-size: 16px;
+    margin: 24px 0 8px;
+    color: var(--sand);
+  }
+  p { margin: 0 0 12px; }
+  .reveal {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin: 16px 0;
+  }
+  .reveal .label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a140c;
+    background: var(--sand);
+    padding: 1px 10px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .reveal strong { color: var(--sand); }
+  ul.chars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  ul.chars li {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 18px;
+  }
+  ul.chars .name { font-weight: 700; }
+  ul.chars .cast { color: var(--muted); font-size: 13px; margin-left: 6px; }
+  ul.chars .truth { display: block; margin-top: 4px; font-size: 14px; }
+  ul.chars .truth::before { content: "正体："; color: var(--red); font-weight: 700; }
+  ol.timeline {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    border-left: 2px solid var(--line);
+  }
+  ol.timeline li {
+    position: relative;
+    padding: 0 0 20px 22px;
+  }
+  ol.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 9px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--sand-dim);
+  }
+  ol.timeline .ep {
+    font-weight: 700;
+    color: var(--sand);
+    margin-right: 6px;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<!-- 警告画面 -->
+<div id="warning" role="dialog" aria-modal="true" aria-labelledby="warning-title">
+  <div class="warning-box">
+    <div class="warning-icon" aria-hidden="true">⚠</div>
+    <h1 id="warning-title"><span class="nw">このページは</span><span class="nw"><strong>VIVANT</strong>のネタバレを含みます</span></h1>
+    <p>ドラマ『VIVANT』（2023年・TBS日曜劇場）の結末や<br>登場人物の正体に触れています。未視聴の方はご注意ください。</p>
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="back-btn">戻る</button>
+      <button type="button" class="btn" id="continue-btn">続ける</button>
+    </div>
+  </div>
+</div>
+
+<!-- ネタバレ本文 -->
+<div id="spoiler" hidden>
+  <header class="hero">
+    <h1 class="title">VIVANT</h1>
+    <p class="sub">ネタバレまとめ ── 2023年 TBS日曜劇場</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>あらすじ（序盤）</h2>
+      <p>
+        丸菱商事の社員・乃木憂助は、取引先への送金ミスで本来の10倍にあたる約1億ドルが中央アジアの
+        「バルカ共和国」の企業に誤送金されたことを受け、資金回収のため現地へ向かう。
+        そこで爆破テロに巻き込まれ、テロの実行犯と疑われた乃木は、警視庁公安部の野崎守、
+        医師の柚木薫らとともにバルカ警察に追われながら砂漠を越えて逃亡する。
+        誤送金の背後には、謎のテロ組織「テント」の存在があった。
+      </p>
+    </section>
+
+    <section>
+      <h2>最大のネタバレ</h2>
+
+      <div class="reveal">
+        <span class="label">乃木憂助の正体</span>
+        <p>
+          気弱な商社マンに見えた乃木憂助は、実は<strong>自衛隊の非公然組織「別班（べっぱん）」の工作員</strong>。
+          また、乃木の中にはもう一つの人格<strong>「F」</strong>が存在し、乃木と頭の中で会話している。
+        </p>
+      </div>
+
+      <div class="reveal">
+        <span class="label">テントのリーダー</span>
+        <p>
+          テロ組織「テント」のリーダー<strong>ノゴーン・ベキ</strong>の正体は、
+          <strong>乃木憂助の実の父・乃木卓</strong>。
+          かつて警視庁公安部の捜査員としてバルカに潜入していたが、内戦の混乱の中で日本（公安）に見捨てられ、
+          妻を亡くし、幼い息子・憂助とも生き別れになった過去を持つ。
+        </p>
+      </div>
+
+      <div class="reveal">
+        <span class="label">テントの目的</span>
+        <p>
+          テントはテロや暗殺を請け負って資金を得ていたが、その金は<strong>ベキが運営する孤児院の子どもたちを養うため</strong>に使われていた。
+          誤送金された資金もテントへと流れており、ベキは子どもたちが自立して暮らせるよう、
+          資源が眠る土地を手に入れようとしていた。
+        </p>
+      </div>
+
+      <div class="reveal">
+        <span class="label">山本巧の正体</span>
+        <p>
+          乃木の同僚・山本巧は、誤送金に関与していた<strong>テントの協力者（モニター）</strong>。
+          別班としての顔を現した乃木によって始末される。
+        </p>
+      </div>
+
+      <div class="reveal">
+        <span class="label">乃木の“裏切り”</span>
+        <p>
+          ベキに接触するためバルカに潜入した乃木は、<strong>仲間の別班メンバーを銃撃し、テント側に寝返る</strong>。
+          しかし実際は急所を外して撃っており、仲間は生存。テントの内部に入り込むための作戦だった。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>結末</h2>
+      <div class="reveal">
+        <span class="label">最終話</span>
+        <p>
+          ベキはかつて自分を見捨てた公安の元上司・上原への復讐のため日本へ渡る。
+          ベキと再会し親子としての時間も過ごした乃木だったが、最後は別班として、
+          <strong>自らの手で父・ベキとその側近たちを撃つ</strong>。
+        </p>
+        <p>
+          ラストシーンでは、別班の招集を意味する<strong>「赤い饅頭」</strong>が乃木のもとに届けられ、
+          新たな任務を予感させて物語は幕を閉じる。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>主な登場人物と正体</h2>
+      <ul class="chars">
+        <li>
+          <span class="name">乃木憂助</span><span class="cast">（堺雅人）</span>
+          <span class="truth">別班の工作員。もう一つの人格「F」を持つ。ベキの実の息子。</span>
+        </li>
+        <li>
+          <span class="name">野崎守</span><span class="cast">（阿部寛）</span>
+          <span class="truth">警視庁公安部の捜査員。乃木の正体に早くから疑いを抱き、別班の存在に迫っていく。</span>
+        </li>
+        <li>
+          <span class="name">柚木薫</span><span class="cast">（二階堂ふみ）</span>
+          <span class="truth">バルカで働く医師。乃木と心を通わせる。</span>
+        </li>
+        <li>
+          <span class="name">ノゴーン・ベキ</span><span class="cast">（役所広司）</span>
+          <span class="truth">テントのリーダー。本名は乃木卓。元公安捜査員で、乃木憂助の父。</span>
+        </li>
+        <li>
+          <span class="name">ノコル</span><span class="cast">（二宮和也）</span>
+          <span class="truth">ベキの養子で、テントの実務を取り仕切る幹部。乃木とは義理の兄弟にあたる。</span>
+        </li>
+        <li>
+          <span class="name">黒須駿</span><span class="cast">（松坂桃李）</span>
+          <span class="truth">別班のメンバーで乃木の後輩。乃木に撃たれるが生き延びる。</span>
+        </li>
+        <li>
+          <span class="name">山本巧</span><span class="cast">（迫田孝也）</span>
+          <span class="truth">丸菱商事の社員。実はテントのモニター（協力者）。</span>
+        </li>
+        <li>
+          <span class="name">ドラム</span><span class="cast">（富栄ドラム）</span>
+          <span class="truth">野崎の協力者。言葉を発さず、スマホの音声で会話する人気キャラクター。</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>物語の流れ</h2>
+      <ol class="timeline">
+        <li><span class="ep">序盤</span>誤送金の回収に向かったバルカで爆破テロに遭遇。乃木・野崎・薫は砂漠を越えて日本大使館へ逃げ込み、帰国する。</li>
+        <li><span class="ep">中盤</span>日本で誤送金事件の真相を追う中、乃木が別班であることが明かされ、山本が始末される。野崎は別班の存在をつかむ。</li>
+        <li><span class="ep">後半</span>別班はテント殲滅のためバルカへ。乃木は仲間を撃ってテントに寝返り、ベキが実の父であることが判明する。</li>
+        <li><span class="ep">最終話</span>ベキの過去と目的がすべて明らかに。日本での復讐に動くベキを、乃木が別班として止める。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    非公式のファンまとめページです。作品の権利はすべて権利者に帰属します。
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var warning = document.getElementById('warning');
+    var spoiler = document.getElementById('spoiler');
+
+    document.getElementById('continue-btn').addEventListener('click', function () {
+      warning.remove();
+      spoiler.hidden = false;
+      window.scrollTo(0, 0);
+    });
+
+    document.getElementById('back-btn').addEventListener('click', function () {
+      if (history.length > 1) {
+        history.back();
+      } else {
+        location.href = 'about:blank';
+      }
+    });
+
+    document.getElementById('continue-btn').focus();
+  })();
+</script>
+</body>
+</html>
